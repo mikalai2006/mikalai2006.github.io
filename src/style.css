@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+.b-scroll {
+  @apply scrollbar-thin scrollbar-thumb-surface-hover dark:scrollbar-track-canvas;
+}
+
+:root {
+  /* === СВЕТЛАЯ ТЕМА (Мягкий студийный свет, без режущего белого) === */
+  --bg-canvas: #e5e7eb; /* Фон 3D-вьюпорта (нейтральный серый, не слепит) */
+  --bg-panel: #f4f5f7; /* Боковые панели инспектора и дерева деталей */
+  --bg-surface: #ffffff; /* Карточки, поля ввода, выпадающие меню */
+  --bg-surface-hover: #eceef2; /* Наведение на строки списка / кнопки тулбара */
+
+  --border-subtle: #dcdfe5; /* Тонкие разделители панелей */
+  --border-strong: #c2c7d0; /* Границы инпутов и активных контролов */
+
+  --text-primary: #1f2329; /* Основной текст и значения размеров (не #000) */
+  --text-secondary: #5c6470; /* Подписи параметров (Ширина, Высота, Толщина) */
+  --text-muted: #8b93a1; /* Плейсхолдеры и неактивные элементы */
+
+  /* Акценты CAD-редактора */
+  --accent-primary: #3b6ef5; /* Выделение активного инструмента / кнопки */
+  --accent-hover: #2c5ce0;
+  --accent-soft: rgba(
+    59,
+    110,
+    245,
+    0.12
+  ); /* Подсветка выбранной детали в списке */
+
+  /* Семантика для 3D-сцены и предупреждений */
+  --status-snap: #10b981; /* Магнит / привязка сработала */
+  --status-warning: #d97706; /* Предупреждение (например, свес столешницы) */
+  --status-danger: #dc2626; /* Коллизия / пересечение деталей */
+}
+
+.dark {
+  /* === ТЁМНАЯ ТЕМА (Глубокий графит как в Blender / Figma, без чёрного #000) === */
+  --bg-canvas: #16181c; /* Фон 3D-вьюпорта (глаза отдыхают, детали читаются) */
+  --bg-panel: #1e2025; /* Боковые панели и тулбары */
+  --bg-surface: #272a30; /* Поля ввода, карточки материалов, поповеры */
+  --bg-surface-hover: #31353d; /* Наведение на кнопки и строки */
+
+  --border-subtle: #2e323b; /* Тонкие разделители */
+  --border-strong: #404552; /* Границы инпутов */
+
+  --text-primary: #e4e7ec; /* Мягкий светло-серый текст (не режет глаза) */
+  --text-secondary: #98a0ae; /* Вторичные подписи */
+  --text-muted: #666e7d; /* Неактивные иконки и плейсхолдеры */
+
+  /* Приглушённые акценты для тёмного экрана */
+  --accent-primary: #5b8af7;
+  --accent-hover: #739cf9;
+  --accent-soft: rgba(91, 138, 247, 0.16);
+
+  --status-snap: #34d399;
+  --status-warning: #fbbf24;
+  --status-danger: #f87171;
+}
+
+/* Регистрация токенов в Tailwind */
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-panel: var(--bg-panel);
+  --color-surface: var(--bg-surface);
+  --color-surface-hover: var(--bg-surface-hover);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+
+  --color-accent: var(--accent-primary);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+
+  --color-snap: var(--status-snap);
+  --color-warning: var(--status-warning);
+  --color-danger: var(--status-danger);
+}
